@@ -20,3 +20,21 @@ for (let p of pronoun) {
   } 
 }
     
+
+console.log('--- Misma logica con forEach ---');
+pronoun.forEach((p) => {
+  adj.forEach((a) => {
+    noun.forEach((n) => {
+      extensions.forEach((ext) => {
+        let extWithoutDot = ext.replace('.', '');
+
+        if (n.endsWith(extWithoutDot)) {
+          let hackDomain = n.slice(0, -extWithoutDot.length) + ext;
+          console.log(hackDomain);
+        } else {
+          console.log(p + a + n + ext);
+        }
+      });
+    });
+  });
+});
